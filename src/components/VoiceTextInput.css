@@ -1,0 +1,90 @@
+/* Voice Text Input Component Styles */
+
+.voice-text-input {
+  width: 100%;
+}
+
+.voice-text-textarea {
+  border-radius: 8px;
+  border: 2px solid #e8f2ff;
+  transition: all 0.3s ease;
+}
+
+.voice-text-textarea:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.recording-indicator {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.recording-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  animation: recordingDot 1s infinite;
+}
+
+@keyframes recordingDot {
+  0%,
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  51%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.audio-review-card {
+  background: linear-gradient(135deg, #f6ffed 0%, #ffffff 100%);
+  border: 1px solid #b7eb8f;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.audio-review-card .ant-card-body {
+  padding: 16px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .voice-text-input .ant-btn {
+    min-width: auto;
+    padding: 0 12px;
+  }
+
+  .voice-text-input .ant-flex {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .voice-text-input .ant-flex .ant-btn {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+/* Button alignment styles */
+.voice-text-input .ant-flex {
+  align-items: center;
+}
+
+.voice-text-input .ant-flex .ant-btn {
+  white-space: nowrap;
+}

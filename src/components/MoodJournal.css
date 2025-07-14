@@ -1,0 +1,138 @@
+/* Mood Journal Component Styles */
+.mood-journal {
+  margin: 24px 0;
+}
+
+.journal-entries-list {
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.journal-entry-card {
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.journal-entry-card:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-color: #d9d9d9;
+}
+
+.journal-entry-content {
+  padding: 8px 0;
+}
+
+.journal-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.journal-entry-mood {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.journal-entry-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.journal-entry-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.journal-entry-meta {
+  text-align: right;
+  min-width: 80px;
+}
+
+.journal-entry-thoughts {
+  color: #595959;
+  background: rgba(0, 0, 0, 0.02);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 3px solid #e8e8e8;
+  margin: 8px 0;
+}
+
+.journal-entry-analysis {
+  margin-top: 8px;
+}
+
+.journal-entry-actions {
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.empty-journal-card {
+  background: rgba(24, 144, 255, 0.02);
+  border: 1px dashed #91d5ff;
+  border-radius: 8px;
+}
+
+/* Custom scrollbar for journal entries */
+.journal-entries-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.journal-entries-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.journal-entries-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 6px;
+}
+
+.journal-entries-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .journal-entry-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .journal-entry-meta {
+    text-align: left;
+    min-width: auto;
+  }
+
+  .journal-entries-list {
+    max-height: 400px;
+  }
+
+  .journal-entry-actions {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 576px) {
+  .journal-entry-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .journal-entry-thoughts {
+    padding: 10px 12px;
+  }
+}

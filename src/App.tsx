@@ -1,8 +1,9 @@
 import React from "react";
-import { HeartOutlined, BarChartOutlined, SettingOutlined } from "@ant-design/icons";
+import { HeartOutlined, BarChartOutlined, BookOutlined, SettingOutlined } from "@ant-design/icons";
 import { Tabs } from "antd";
 import MoodCheckIn from "./modules/moodCheckIn";
 import Dashboard from "./modules/dashboard";
+import Journal from "./modules/journal";
 
 const tabsConfig = [
   {
@@ -14,6 +15,11 @@ const tabsConfig = [
     icon: <BarChartOutlined />,
     label: "Dashboard",
     component: <Dashboard />,
+  },
+  {
+    icon: <BookOutlined />,
+    label: "Journal",
+    component: <Journal />,
   },
   {
     icon: <SettingOutlined />,

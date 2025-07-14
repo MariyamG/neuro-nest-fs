@@ -1,0 +1,66 @@
+/* Recent Moods Simple Component Styles */
+.recent-moods-simple {
+  margin: 16px 0;
+}
+
+.mood-emoticons-list {
+  margin-top: 12px;
+}
+
+.mood-emoticon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.mood-emoticon-item:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.mood-emoticon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.mood-emoticon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mood-emoticon-date {
+  font-size: 11px !important;
+  text-align: center;
+  min-width: 50px;
+}
+
+.empty-moods-card {
+  background: rgba(24, 144, 255, 0.02);
+  border: 1px dashed #91d5ff;
+  border-radius: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .mood-emoticon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .mood-emoticon-date {
+    font-size: 10px !important;
+  }
+}
