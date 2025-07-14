@@ -1,0 +1,363 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+.mood-checkin-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.main-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dashboard Header Styles - matching the dashboard */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-avatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.dashboard-title {
+  margin: 0 !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section Styles */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px !important;
+  color: #374151;
+}
+
+.section-icon {
+  color: #667eea;
+}
+
+/* Mood Selection Styles */
+.mood-selection-section {
+  margin: 24px 0;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mood-card {
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.mood-card.selected {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  border-width: 2px;
+}
+
+.mood-card-content {
+  text-align: center;
+  padding: 8px;
+}
+
+.mood-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  transition: transform 0.3s ease;
+}
+
+.mood-card:hover .mood-icon {
+  transform: scale(1.1);
+}
+
+.mood-label {
+  margin: 8px 0 4px 0 !important;
+  font-weight: 600;
+}
+
+.mood-description {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.mood-score {
+  margin-top: 8px;
+}
+
+.selected-mood-summary {
+  background: linear-gradient(135deg, #f8faff 0%, #f1f5ff 100%);
+  border: 1px solid #e6f4ff;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+/* Thoughts Section */
+.thoughts-section {
+  margin: 24px 0;
+}
+
+.thoughts-textarea {
+  border-radius: 12px;
+  resize: none;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.thoughts-textarea:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* AI Analysis Styles */
+.analysis-section {
+  margin: 24px 0;
+}
+
+.ai-analysis-card {
+  background: linear-gradient(135deg, #f8faff 0%, #f1f5ff 100%);
+  border: 1px solid #e6f4ff;
+  border-radius: 12px;
+}
+
+.ai-analysis-content {
+  line-height: 1.6;
+}
+
+.ai-analysis-text {
+  margin: 0 !important;
+  color: #374151;
+  white-space: pre-line;
+}
+
+/* Submit Section */
+.submit-section {
+  margin: 32px 0 16px 0;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 24px;
+  padding: 8px 32px;
+  height: auto;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.submit-button:disabled {
+  background: #d1d5db;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Voice Recording Animation */
+@keyframes recordingPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(255, 77, 79, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0);
+  }
+}
+
+.ant-btn.recording-btn {
+  animation: recordingPulse 1.5s infinite;
+}
+
+/* Recording Indicator Styles */
+.recording-indicator {
+  margin-top: 8px;
+}
+
+.recording-indicator .ant-space {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* Improve the pulse animation for recording dot */
+@keyframes recordingDot {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Audio Review Card Styles */
+.audio-review-card {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);
+}
+
+.audio-review-card .ant-card-body {
+  padding: 20px;
+}
+
+.audio-review-card .ant-btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.audio-review-card .ant-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.audio-review-card .ant-btn-dangerous {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.audio-review-card .ant-btn-dangerous:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+/* Audio playback animation */
+@keyframes audioWave {
+  0% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.5);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-playing {
+  animation: audioWave 1s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mood-checkin-container {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .dashboard-title {
+    font-size: 24px !important;
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 16px;
+  }
+
+  .dashboard-title {
+    font-size: 20px !important;
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Animation for mood cards */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.mood-card.selected .mood-icon {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+.thoughts-textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.thoughts-textarea::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.thoughts-textarea::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 6px;
+}
+
+.thoughts-textarea::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
