@@ -1,0 +1,274 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Container Styles */
+.journal-container {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* Card Animations */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Base Card Styles */
+.header-card,
+.stats-card,
+.journal-entry-card,
+.analysis-card,
+.journal-history-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: cardFadeIn 0.6s ease-out;
+}
+
+/* Header Card */
+.header-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin-bottom: 8px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-avatar {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+.header-title {
+  margin: 0 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.header-subtitle {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 14px;
+}
+
+/* Card Header Styles */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  font-size: 20px;
+  color: #667eea;
+}
+
+.card-title {
+  margin: 0 !important;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.card-subtitle {
+  display: block;
+  margin-bottom: 16px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Statistics Card */
+.stats-card {
+  background: #ffffff;
+}
+
+.stats-card .ant-statistic-title {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stats-card .ant-statistic-content {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.stats-card .ant-statistic-content-value {
+  color: #667eea;
+}
+
+/* Journal Entry Card */
+.journal-entry-card {
+  background: #ffffff;
+}
+
+.journal-voice-input {
+  margin-top: 8px;
+}
+
+/* Mood Selection Styles */
+.mood-selection-grid {
+  margin-bottom: 16px;
+}
+
+.mood-card {
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.mood-card.selected {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.mood-card.selected::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  pointer-events: none;
+}
+
+/* Journal Entry Button Enhancement */
+.submit-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  height: 44px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.submit-button:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Analysis Card */
+.analysis-card {
+  background: #ffffff;
+  border: 1px solid #b7eb8f;
+}
+
+.ai-analysis-content {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.ai-analysis-text {
+  line-height: 1.6;
+  color: #2c3e50;
+  margin: 0;
+}
+
+/* Journal History Card */
+.journal-history-card {
+  background: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .journal-container {
+    padding: 16px;
+  }
+
+  .header-content {
+    gap: 12px;
+  }
+
+  .header-avatar {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .card-header {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    font-size: 18px;
+  }
+
+  .stats-card .ant-col {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .stats-card .ant-row {
+    flex-direction: column;
+  }
+}
+
+/* Loading Animation */
+.ant-card-loading-content {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}

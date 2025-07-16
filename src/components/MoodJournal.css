@@ -7,22 +7,29 @@
   max-height: 500px;
   overflow-y: auto;
   padding-right: 8px;
+  background: rgba(103, 126, 234, 0.02);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 8px;
 }
 
 .journal-entry-card {
   transition: all 0.3s ease;
-  border: 1px solid #f0f0f0;
-  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
   margin-bottom: 16px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .journal-entry-card:hover {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   border-color: #d9d9d9;
+  transform: translateY(-2px);
 }
 
 .journal-entry-content {
-  padding: 8px 0;
+  padding: 16px;
 }
 
 .journal-entry-header {
@@ -42,12 +49,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.9);
 }
 
 .journal-entry-info {
@@ -62,12 +70,13 @@
 }
 
 .journal-entry-thoughts {
-  color: #595959;
-  background: rgba(0, 0, 0, 0.02);
-  padding: 12px 16px;
+  color: #434343;
+  background: rgba(103, 126, 234, 0.05);
+  padding: 14px 16px;
   border-radius: 8px;
-  border-left: 3px solid #e8e8e8;
-  margin: 8px 0;
+  border-left: 3px solid #667eea;
+  margin: 12px 0;
+  line-height: 1.6;
 }
 
 .journal-entry-analysis {
@@ -80,9 +89,10 @@
 }
 
 .empty-journal-card {
-  background: rgba(24, 144, 255, 0.02);
-  border: 1px dashed #91d5ff;
-  border-radius: 8px;
+  background: rgba(103, 126, 234, 0.04);
+  border: 2px dashed #b7d4ff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* Custom scrollbar for journal entries */
@@ -104,6 +114,99 @@
   background: #a8a8a8;
 }
 
+/* Accordion-specific styles for journal entries */
+.journal-entries-list .ant-collapse {
+  background: transparent;
+  border: none;
+}
+
+.journal-entries-list .ant-collapse > .ant-collapse-item {
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.journal-entries-list .ant-collapse > .ant-collapse-item:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border-color: #d9d9d9;
+  transform: translateY(-2px);
+}
+
+.journal-entries-list .ant-collapse > .ant-collapse-item > .ant-collapse-header {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+}
+
+.journal-entries-list .ant-collapse > .ant-collapse-item > .ant-collapse-content {
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.journal-entries-list
+  .ant-collapse
+  > .ant-collapse-item
+  > .ant-collapse-content
+  > .ant-collapse-content-box {
+  padding: 16px 20px;
+}
+
+.journal-entries-list .ant-collapse-expand-icon {
+  color: #1890ff !important;
+  font-size: 14px;
+}
+
+/* Enhanced header layout for accordion */
+.journal-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.journal-entry-mood {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+}
+
+.journal-entry-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0; /* Allow text truncation */
+}
+
+.journal-entry-meta {
+  text-align: right;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Content sections styling */
+.journal-entry-thoughts {
+  border-left: 3px solid #52c41a;
+  padding-left: 12px;
+}
+
+.journal-entry-analysis {
+  border-left: 3px solid #1890ff;
+  padding-left: 12px;
+}
+
+.journal-entry-no-analysis {
+  border-left: 2px solid #d9d9d9;
+  padding-left: 12px;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .journal-entry-header {
@@ -118,6 +221,7 @@
 
   .journal-entries-list {
     max-height: 400px;
+    padding: 12px;
   }
 
   .journal-entry-actions {
@@ -127,12 +231,16 @@
 
 @media (max-width: 576px) {
   .journal-entry-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     font-size: 16px;
   }
 
   .journal-entry-thoughts {
-    padding: 10px 12px;
+    padding: 12px 14px;
+  }
+
+  .journal-entries-list {
+    padding: 8px;
   }
 }

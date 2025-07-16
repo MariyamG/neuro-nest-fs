@@ -26,13 +26,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   font-size: 18px;
   transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.9);
 }
 
 .mood-emoticon:hover {
@@ -47,16 +48,17 @@
 }
 
 .empty-moods-card {
-  background: rgba(24, 144, 255, 0.02);
-  border: 1px dashed #91d5ff;
-  border-radius: 8px;
+  background: rgba(103, 126, 234, 0.04);
+  border: 2px dashed #b7d4ff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* Responsive adjustments */
 @media (max-width: 576px) {
   .mood-emoticon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     font-size: 16px;
   }
 

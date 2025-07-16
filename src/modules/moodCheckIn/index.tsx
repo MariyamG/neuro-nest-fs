@@ -1,52 +1,42 @@
 import { useState } from "react";
-import {
-  Flex,
-  Typography,
-  Button,
-  Card,
-  Progress,
-  Space,
-  Tag,
-  Divider,
-  Avatar,
-  message,
-} from "antd";
+import { Flex, Typography, Button, Card, Progress, Space, Tag, Avatar, message } from "antd";
 import "./index.css";
-import { SendOutlined, HeartOutlined, SmileOutlined, StarOutlined } from "@ant-design/icons";
+import { SendOutlined, HeartOutlined, SmileOutlined } from "@ant-design/icons";
 import { useMoodEntries, type MoodOption } from "../../hooks/useMoodEntries";
 import { MOOD_OPTIONS } from "../../utils/moodUtils";
-import { RecentMoods } from "../../components/RecentMoods";
 import { VoiceTextInput } from "../../components/VoiceTextInput";
 
-const { Text, Title, Paragraph } = Typography;
+const { Text, Title } = Typography;
 
 export default function MoodCheckIn() {
   const [selectedMood, setSelectedMood] = useState<MoodOption | null>(null);
+  const [thoughts, setThoughts] = useState<string>("");
+  const [aiAnalysis, setAiAnalysis] = useState<string>("");
 
   // Use the mood entries hook
   const moodEntries = useMoodEntries(MOOD_OPTIONS);
-  const [thoughts, setThoughts] = useState<string>("");
-  const [aiAnalysis, setAiAnalysis] = useState<string>("");
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
 
-  const handleAnalyzeThoughts = async () => {
-    if (!thoughts.trim()) return;
+  // Callback handlers for VoiceTextInput
+  const handleRecordingStart = () => {
+    // Clear existing analysis when starting a new recording
+    setAiAnalysis("");
+  };
 
-    setIsAnalyzing(true);
-    // Simulate AI analysis
-    setTimeout(() => {
-      const analysis = `Based on your thoughts and selected mood (${selectedMood?.label}), I can see that you're processing some important emotions. Here are some insights:
+  const handleAudioProcessed = (transcription: string) => {
+    // Set the transcribed text
+    setThoughts(transcription);
+    // Note: AI analysis and mood suggestion will be handled automatically by VoiceTextInput
+  };
 
-• Your current emotional state suggests you might benefit from mindfulness practices
-• Consider taking a few deep breaths and acknowledging these feelings
-• Remember that emotions are temporary and it's okay to feel this way
-• If these feelings persist, consider talking to someone you trust
+  const handleInsightsGenerated = (insights: string) => {
+    // Receive insights from VoiceTextInput component
+    setAiAnalysis(insights);
+  };
 
-Your mood score today: ${selectedMood?.value}/10`;
-
-      setAiAnalysis(analysis);
-      setIsAnalyzing(false);
-    }, 2000);
+  const handleMoodSuggested = (moodOption: MoodOption) => {
+    // Auto-select the suggested mood
+    setSelectedMood(moodOption);
+    message.success(`AI suggested mood: ${moodOption.label}. You can adjust this if needed.`);
   };
 
   const handleSubmit = () => {
@@ -70,206 +60,305 @@ Your mood score today: ${selectedMood?.value}/10`;
 
   return (
     <div className="mood-checkin-container">
-      <Card className="main-card">
-        <Space direction="vertical" size="large" style={{ width: "100%" }}>
-          {/* Header - Updated to match Dashboard style */}
-          <div className="dashboard-header">
-            <Avatar size={48} icon={<HeartOutlined />} className="dashboard-avatar" />
+      <Space direction="vertical" size={24} style={{ width: "100%" }}>
+        {/* Header Card */}
+        <Card className="header-card">
+          <div className="header-content">
+            <Avatar size={48} icon={<HeartOutlined />} className="header-avatar" />
             <div>
-              <Title level={2} className="dashboard-title">
+              <Title level={2} className="header-title">
                 Daily Mood Check-In
               </Title>
-              <Text type="secondary">
+              <Text type="secondary" className="header-subtitle">
                 Track your emotional well-being and get AI-powered insights
               </Text>
             </div>
           </div>
+        </Card>
 
-          <Divider />
-
-          {/* Mood Selection */}
-          <div className="mood-selection-section">
-            <Title level={4} className="section-title">
-              <SmileOutlined className="section-icon" />
+        {/* Mood Selection Card */}
+        <Card className="mood-selection-card">
+          <div className="card-header">
+            <SmileOutlined className="card-icon" />
+            <Title level={4} className="card-title">
               How are you feeling today?
             </Title>
+          </div>
 
-            <div className="mood-grid">
-              {MOOD_OPTIONS.map((mood, index) => (
-                <Card
-                  key={index}
-                  hoverable
-                  className={`mood-card ${selectedMood?.label === mood.label ? "selected" : ""}`}
-                  onClick={() => setSelectedMood(mood)}
-                  style={{
-                    borderColor: selectedMood?.label === mood.label ? mood.color : undefined,
-                  }}
-                >
-                  <div className="mood-card-content">
-                    <div className="mood-icon" style={{ color: mood.color }}>
-                      {mood.icon}
-                    </div>
-                    <Title level={5} className="mood-label">
-                      {mood.label}
-                    </Title>
-                    <Text type="secondary" className="mood-description">
-                      {mood.description}
-                    </Text>
-                    <div className="mood-score">
-                      <Tag color={mood.color}>{mood.value}/10</Tag>
-                    </div>
+          <div className="mood-grid">
+            {MOOD_OPTIONS.map((mood, index) => (
+              <Card
+                key={index}
+                hoverable
+                className={`mood-card ${selectedMood?.label === mood.label ? "selected" : ""}`}
+                onClick={() => setSelectedMood(mood)}
+                style={{
+                  borderColor: selectedMood?.label === mood.label ? mood.color : undefined,
+                }}
+              >
+                <div className="mood-card-content">
+                  <div className="mood-icon" style={{ color: mood.color }}>
+                    {mood.icon}
                   </div>
-                </Card>
-              ))}
-            </div>
-
-            {selectedMood && (
-              <Card className="selected-mood-summary">
-                <Text strong>Selected Mood: </Text>
-                <Tag color={selectedMood.color} style={{ marginLeft: 8 }}>
-                  {selectedMood.label} ({selectedMood.value}/10)
-                </Tag>
-                <Progress
-                  percent={(selectedMood.value / 10) * 100}
-                  strokeColor={selectedMood.color}
-                  showInfo={false}
-                  style={{ marginTop: 8 }}
-                />
+                  <Title level={5} className="mood-label">
+                    {mood.label}
+                  </Title>
+                  <Text type="secondary" className="mood-description">
+                    {mood.description}
+                  </Text>
+                  <div className="mood-score">
+                    <Tag color={mood.color}>{mood.value}/10</Tag>
+                  </div>
+                </div>
               </Card>
-            )}
+            ))}
           </div>
 
-          <Divider />
-
-          {/* Thoughts Input */}
-          <div className="thoughts-section">
-            <Title level={4} className="section-title">
-              🤖 Share your thoughts
-            </Title>
-            <Text type="secondary" style={{ display: "block", marginBottom: 16 }}>
-              Express what's on your mind and let AI help you process your emotions
-            </Text>
-
-            <VoiceTextInput
-              value={thoughts}
-              onChange={setThoughts}
-              onAnalyze={handleAnalyzeThoughts}
-              placeholder="Write about your day, feelings, or anything that's on your mind..."
-              rows={6}
-              maxLength={1000}
-              showAnalyzeButton={true}
-              isAnalyzing={isAnalyzing}
-              analyzeButtonText="Analyze with AI"
-              className="mood-voice-input"
-              buttonAlignment="flex-start"
-            />
-          </div>
-
-          <Divider />
-
-          {/* Recent Mood Entries - Simple emoticons only */}
-          <RecentMoods entries={moodEntries.entries} maxDisplay={7} />
-
-          {/* AI Analysis */}
-          {(aiAnalysis || isAnalyzing) && (
-            <>
-              <Divider />
-              <div className="analysis-section">
-                <Title level={4} className="section-title">
-                  <StarOutlined className="section-icon" />
-                  AI Insights
-                </Title>
-
-                <Card className="ai-analysis-card" loading={isAnalyzing}>
-                  {aiAnalysis && (
-                    <div className="ai-analysis-content">
-                      <Paragraph className="ai-analysis-text">
-                        {aiAnalysis.split("\n").map((line, index) => (
-                          <div key={index} style={{ marginBottom: line.startsWith("•") ? 8 : 16 }}>
-                            {line}
-                          </div>
-                        ))}
-                      </Paragraph>
-                    </div>
-                  )}
-                </Card>
-              </div>
-            </>
+          {selectedMood && (
+            <Card className="selected-mood-summary" size="small">
+              <Text strong>Selected Mood: </Text>
+              <Tag color={selectedMood.color} style={{ marginLeft: 8 }}>
+                {selectedMood.label} ({selectedMood.value}/10)
+              </Tag>
+              <Progress
+                percent={(selectedMood.value / 10) * 100}
+                strokeColor={selectedMood.color}
+                showInfo={false}
+                style={{ marginTop: 8 }}
+              />
+            </Card>
           )}
+        </Card>
 
-          <Divider />
+        {/* Thoughts Input Card */}
+        <Card className="thoughts-card">
+          <div className="card-header">
+            <span className="card-icon">🤖</span>
+            <Title level={4} className="card-title">
+              Share your thoughts
+            </Title>
+          </div>
+          <Text type="secondary" className="card-subtitle">
+            Express what's on your mind and let AI help you process your emotions
+          </Text>
 
-          {/* Submit Button */}
-          <div className="submit-section">
-            {(() => {
-              const todaysEntry = moodEntries.getTodaysEntry();
+          <VoiceTextInput
+            value={thoughts}
+            onChange={setThoughts}
+            onRecordingStart={handleRecordingStart}
+            onAudioProcessed={handleAudioProcessed}
+            onMoodSuggested={handleMoodSuggested}
+            onInsightsGenerated={handleInsightsGenerated}
+            placeholder="Write about your day, feelings, or anything that's on your mind..."
+            rows={6}
+            maxLength={1000}
+            showAnalyzeButton={true}
+            showInsights={true}
+            insightsType="mood-checkin"
+            analyzeButtonText="Analyze with AI"
+            className="mood-voice-input"
+            buttonAlignment="flex-start"
+          />
+        </Card>
 
-              return (
-                <>
-                  {todaysEntry && selectedMood && (
+        {/* Weekly Mood Overview Card */}
+        <Card className="weekly-mood-card">
+          <div className="card-header">
+            <span className="card-icon">📈</span>
+            <Title level={4} className="card-title">
+              Weekly Mood Overview
+            </Title>
+          </div>
+
+          <div className="weekly-mood-content">
+            {/* Weekly mood bars */}
+            <div className="weekly-mood-bars">
+              {(() => {
+                const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+                const currentDate = new Date();
+
+                return weekDays.map((day, index) => {
+                  // Calculate the date for each day of the week
+                  const dayDate = new Date(currentDate);
+                  const currentDayIndex = currentDate.getDay() === 0 ? 6 : currentDate.getDay() - 1; // Convert Sunday=0 to Monday=0
+                  dayDate.setDate(currentDate.getDate() - (currentDayIndex - index));
+
+                  // Get mood entry for this day
+                  const dayEntry = moodEntries.entries.find((entry) => {
+                    const entryDate = new Date(entry.timestamp);
+                    return entryDate.toDateString() === dayDate.toDateString();
+                  });
+
+                  const moodValue = dayEntry?.mood.value || 0;
+                  const isToday = dayDate.toDateString() === currentDate.toDateString();
+                  const isFutureDay = dayDate > currentDate;
+
+                  // Determine what to show for the emoji/icon
+                  let displayElement;
+                  if (dayEntry) {
+                    // Has entry - show colored emoji
+                    displayElement = (
+                      <div
+                        className="mood-emoji"
+                        style={{ color: dayEntry.mood.color, filter: "none" }}
+                      >
+                        {dayEntry.mood.icon}
+                      </div>
+                    );
+                  } else if (isFutureDay) {
+                    // Future day - show dotted circle
+                    displayElement = (
+                      <div className="mood-emoji-placeholder future">
+                        <div className="dotted-circle"></div>
+                      </div>
+                    );
+                  } else {
+                    // Past day with no entry - show gray dotted circle
+                    displayElement = (
+                      <div className="mood-emoji-placeholder missing">
+                        <div className="dotted-circle"></div>
+                      </div>
+                    );
+                  }
+
+                  return (
                     <div
-                      style={{
-                        background: "#fff7e6",
-                        border: "1px solid #ffd591",
-                        borderRadius: "6px",
-                        padding: "12px",
-                        marginBottom: "16px",
-                        textAlign: "center",
-                      }}
+                      key={day}
+                      className={`mood-day ${isToday ? "today" : ""} ${
+                        isFutureDay ? "future" : ""
+                      } ${!dayEntry ? "no-entry" : ""}`}
                     >
-                      <Text style={{ fontSize: "13px", color: "#ad6800" }}>
-                        ⚠️ You already have a mood entry for today ({todaysEntry.mood.label}).
-                        Submitting will replace your previous entry.
+                      {displayElement}
+                      <div className="mood-bar-container">
+                        <div
+                          className="mood-bar"
+                          style={{
+                            height: `${Math.max(moodValue * 10, 10)}%`,
+                            background: dayEntry
+                              ? dayEntry.mood.color
+                              : isFutureDay
+                              ? "#f0f0f0"
+                              : "#e8e8e8",
+                            opacity: !dayEntry ? 0.3 : 1,
+                          }}
+                        />
+                      </div>
+                      <Text className="day-label" type={isToday ? undefined : "secondary"}>
+                        {day}
                       </Text>
                     </div>
-                  )}
+                  );
+                });
+              })()}
+            </div>
 
-                  <Flex justify="flex-end">
-                    <Button
-                      type="primary"
-                      size="large"
-                      icon={<SendOutlined />}
-                      onClick={handleSubmit}
-                      disabled={!selectedMood}
-                      className="submit-button"
-                      style={{
-                        background: selectedMood ? undefined : "#f5f5f5",
-                        borderColor: selectedMood ? undefined : "#d9d9d9",
-                        color: selectedMood ? undefined : "#bfbfbf",
-                      }}
-                    >
-                      {selectedMood
-                        ? todaysEntry
-                          ? `Update Today's Mood to ${selectedMood.label}`
-                          : `Save ${selectedMood.label} Mood Entry`
-                        : "Select a Mood to Continue"}
-                    </Button>
-                  </Flex>
+            {/* Weekly summary stats */}
+            <div className="weekly-stats">
+              {(() => {
+                const weekEntries = moodEntries.entries.filter((entry) => {
+                  const entryDate = new Date(entry.timestamp);
+                  const weekAgo = new Date();
+                  weekAgo.setDate(weekAgo.getDate() - 7);
+                  return entryDate >= weekAgo;
+                });
 
-                  {selectedMood && (
-                    <div
-                      style={{
-                        textAlign: "center",
-                        marginTop: 8,
-                        fontSize: "12px",
-                        color: "#666",
-                      }}
-                    >
-                      Your mood entry will be saved for{" "}
-                      {new Date().toLocaleDateString("en-US", {
-                        weekday: "long",
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
+                const avgMood =
+                  weekEntries.length > 0
+                    ? (
+                        weekEntries.reduce((sum, entry) => sum + entry.mood.value, 0) /
+                        weekEntries.length
+                      ).toFixed(1)
+                    : "0";
+
+                const entriesThisWeek = weekEntries.length;
+
+                return (
+                  <Flex justify="space-between" style={{ marginTop: 16 }}>
+                    <div className="stat-item">
+                      <Text type="secondary" style={{ fontSize: "12px" }}>
+                        Average Mood
+                      </Text>
+                      <div style={{ fontSize: "18px", fontWeight: "bold", color: "#1890ff" }}>
+                        {avgMood}/10
+                      </div>
                     </div>
-                  )}
-                </>
-              );
-            })()}
+                    <div className="stat-item">
+                      <Text type="secondary" style={{ fontSize: "12px" }}>
+                        Entries This Week
+                      </Text>
+                      <div style={{ fontSize: "18px", fontWeight: "bold", color: "#52c41a" }}>
+                        {entriesThisWeek}/7
+                      </div>
+                    </div>
+                    <div className="stat-item">
+                      <Text type="secondary" style={{ fontSize: "12px" }}>
+                        Completion Rate
+                      </Text>
+                      <div style={{ fontSize: "18px", fontWeight: "bold", color: "#722ed1" }}>
+                        {Math.round((entriesThisWeek / 7) * 100)}%
+                      </div>
+                    </div>
+                  </Flex>
+                );
+              })()}
+            </div>
           </div>
-        </Space>
-      </Card>
+        </Card>
+
+        {/* Submit Card */}
+        <Card className="submit-card">
+          {(() => {
+            const todaysEntry = moodEntries.getTodaysEntry();
+
+            return (
+              <>
+                {todaysEntry && selectedMood && (
+                  <div className="warning-notice">
+                    <Text style={{ fontSize: "13px", color: "#ad6800" }}>
+                      ⚠️ You already have a mood entry for today ({todaysEntry.mood.label}).
+                      Submitting will replace your previous entry.
+                    </Text>
+                  </div>
+                )}
+
+                <Flex justify="flex-end">
+                  <Button
+                    type="primary"
+                    size="large"
+                    icon={<SendOutlined />}
+                    onClick={handleSubmit}
+                    disabled={!selectedMood}
+                    className="submit-button"
+                    style={{
+                      background: selectedMood ? undefined : "#f5f5f5",
+                      borderColor: selectedMood ? undefined : "#d9d9d9",
+                      color: selectedMood ? undefined : "#bfbfbf",
+                    }}
+                  >
+                    {selectedMood
+                      ? todaysEntry
+                        ? `Update Today's Mood to ${selectedMood.label}`
+                        : `Save ${selectedMood.label} Mood Entry`
+                      : "Select a Mood to Continue"}
+                  </Button>
+                </Flex>
+
+                {selectedMood && (
+                  <div className="submit-date-info">
+                    Your mood entry will be saved for{" "}
+                    {new Date().toLocaleDateString("en-US", {
+                      weekday: "long",
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </div>
+                )}
+              </>
+            );
+          })()}
+        </Card>
+      </Space>
     </div>
   );
 }

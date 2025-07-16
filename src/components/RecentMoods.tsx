@@ -1,10 +1,10 @@
 import React from "react";
 import { Typography, Card, Flex } from "antd";
-import { StarOutlined, SmileOutlined } from "@ant-design/icons";
+import { SmileOutlined } from "@ant-design/icons";
 import type { MoodEntry } from "../hooks/useMoodEntries";
 import "./RecentMoods.css";
 
-const { Text, Title } = Typography;
+const { Text } = Typography;
 
 interface RecentMoodsProps {
   entries: MoodEntry[];
@@ -44,10 +44,9 @@ export const RecentMoods: React.FC<RecentMoodsProps> = ({
 
   return (
     <div className="recent-moods-simple">
-      <Title level={4} className="section-title">
-        <StarOutlined className="section-icon" />
-        Recent Moods
-      </Title>
+      <Text type="secondary" style={{ display: "block", marginBottom: 16 }}>
+        Your emotional journey over time
+      </Text>
 
       {recentEntries.length > 0 ? (
         <div className="mood-emoticons-list">

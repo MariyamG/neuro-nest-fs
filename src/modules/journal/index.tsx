@@ -1,16 +1,5 @@
 import { useState } from "react";
-import {
-  Card,
-  Space,
-  Typography,
-  Avatar,
-  Divider,
-  Row,
-  Col,
-  Statistic,
-  Button,
-  message,
-} from "antd";
+import { Card, Space, Typography, Avatar, Row, Col, Statistic, Button, message, Flex, Tag } from "antd";
 import {
   BookOutlined,
   SmileOutlined,
@@ -20,9 +9,9 @@ import {
 } from "@ant-design/icons";
 import { MoodJournal } from "../../components/MoodJournal";
 import { VoiceTextInput } from "../../components/VoiceTextInput";
-import { useMoodEntries } from "../../hooks/useMoodEntries";
+import { useMoodEntries, type MoodOption } from "../../hooks/useMoodEntries";
 import { MOOD_OPTIONS } from "../../utils/moodUtils";
-import "./index.css";
+import "./journal.css";
 
 const { Text, Title } = Typography;
 
@@ -33,7 +22,39 @@ export default function Journal() {
   // Journal entry state
   const [journalText, setJournalText] = useState<string>("");
   const [aiAnalysis, setAiAnalysis] = useState<string>("");
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [detectedMood, setDetectedMood] = useState<MoodOption | null>(null);
+
+  // Callback handlers for VoiceTextInput
+  const handleRecordingStart = () => {
+    // Clear existing analysis when starting a new recording
+    setAiAnalysis("");
+    setDetectedMood(null);
+  };
+
+  const handleAudioProcessed = (transcription: string) => {
+    // Set the transcribed text
+    setJournalText(transcription);
+    // Note: AI analysis will be triggered automatically by VoiceTextInput
+  };
+
+  const handleInsightsGenerated = (insights: string) => {
+    // Receive insights from VoiceTextInput component
+    setAiAnalysis(insights);
+  };
+
+  const handleMoodDetected = (mood: MoodOption) => {
+    // Receive detected mood from VoiceTextInput component
+    setDetectedMood(mood);
+  };
+
+  const handleTextChange = (newText: string) => {
+    setJournalText(newText);
+    // Clear mood and analysis when text is manually changed
+    if (!newText.trim()) {
+      setDetectedMood(null);
+      setAiAnalysis("");
+    }
+  };
 
   // Calculate statistics
   const totalEntries = moodEntries.entries.length;
@@ -53,170 +74,158 @@ export default function Journal() {
   const mostFrequentMood =
     Object.entries(moodCounts).sort(([, a], [, b]) => b - a)[0]?.[0] || "None";
 
-  const handleAnalyzeJournal = async () => {
-    if (!journalText.trim()) return;
-    setIsAnalyzing(true);
-
-    // Simulate AI analysis
-    setTimeout(() => {
-      const analysis = `Based on your journal entry, I can provide these insights:
-
-• Your writing shows thoughtful self-reflection and emotional awareness
-• Consider the patterns and themes that emerge from your thoughts
-• Your emotional processing appears healthy and constructive
-• Remember that journaling is a powerful tool for mental well-being
-
-Continue to use writing as a way to understand and process your emotions.`;
-
-      setAiAnalysis(analysis);
-      setIsAnalyzing(false);
-    }, 2000);
-  };
-
   const handleSaveJournal = () => {
     if (!journalText.trim()) {
       message.warning("Please write something in your journal before saving.");
       return;
     }
 
-    // Create a journal entry with default mood
+    // Use detected mood from AI analysis, or default to "Okay"
+    const moodToUse = detectedMood || MOOD_OPTIONS[4]; // Default to "Okay" mood
+
+    // Create a journal entry with AI-detected mood
     const journalEntry = {
-      mood: MOOD_OPTIONS[4], // Default to "Okay" mood
+      mood: moodToUse,
       thoughts: journalText,
       aiAnalysis: aiAnalysis,
     };
 
     moodEntries.addEntry(journalEntry);
-    message.success("Journal entry saved successfully!");
+    message.success(`Journal entry saved with mood: ${moodToUse.label}!`);
 
     // Reset form
     setJournalText("");
     setAiAnalysis("");
+    setDetectedMood(null);
   };
 
   return (
     <div className="journal-container">
-      <Card className="main-card">
-        <Space direction="vertical" size="large" style={{ width: "100%" }}>
-          {/* Header */}
-          <div className="dashboard-header">
-            <Avatar size={48} icon={<BookOutlined />} className="dashboard-avatar" />
+      <Space direction="vertical" size={24} style={{ width: "100%" }}>
+        {/* Header Card */}
+        <Card className="header-card" bordered={false}>
+          <div className="header-content">
+            <Avatar size={48} icon={<BookOutlined />} className="header-avatar" />
             <div>
-              <Title level={2} className="dashboard-title">
+              <Title level={2} className="header-title">
                 Mood Journal
               </Title>
-              <Text type="secondary">
+              <Text type="secondary" className="header-subtitle">
                 Track your emotional journey and discover patterns over time
               </Text>
             </div>
           </div>
+        </Card>
 
-          <Divider />
-
-          {/* Statistics Section */}
-          {totalEntries > 0 && (
-            <>
-              <Card className="journal-stats-card">
-                <Title level={5} style={{ marginBottom: 16 }}>
-                  📊 Your Mood Journey Overview
-                </Title>
-                <Row gutter={16}>
-                  <Col span={8}>
-                    <Statistic
-                      title="Total Entries"
-                      value={totalEntries}
-                      prefix={<CalendarOutlined />}
-                    />
-                  </Col>
-                  <Col span={8}>
-                    <Statistic
-                      title="Average Mood"
-                      value={averageMood}
-                      suffix="/ 10"
-                      prefix={<SmileOutlined />}
-                    />
-                  </Col>
-                  <Col span={8}>
-                    <Statistic
-                      title="Most Frequent"
-                      value={mostFrequentMood}
-                      prefix={<TrophyOutlined />}
-                    />
-                  </Col>
-                </Row>
-              </Card>
-              <Divider />
-            </>
-          )}
-
-          {/* Journal Entry Input Section */}
-          <div className="journal-entry-section">
-            <Title level={4} className="section-title">
-              📝 Add New Journal Entry
-            </Title>
-            <Text type="secondary" style={{ display: "block", marginBottom: 16 }}>
-              Express your thoughts and feelings. Use voice input or type your reflections.
-            </Text>
-
-            <VoiceTextInput
-              value={journalText}
-              onChange={setJournalText}
-              onAnalyze={handleAnalyzeJournal}
-              placeholder="Write about your thoughts, experiences, or feelings today..."
-              rows={6}
-              maxLength={2000}
-              showAnalyzeButton={true}
-              isAnalyzing={isAnalyzing}
-              analyzeButtonText="Analyze with AI"
-              className="journal-voice-input"
-              buttonAlignment="flex-start"
-            />
-
-            <div style={{ marginTop: 16, display: "flex", justifyContent: "flex-end" }}>
-              <Button
-                type="primary"
-                size="large"
-                icon={<SendOutlined />}
-                onClick={handleSaveJournal}
-                disabled={!journalText.trim()}
-              >
-                Save Journal Entry
-              </Button>
+        {/* Statistics Card */}
+        {totalEntries > 0 && (
+          <Card className="stats-card" bordered={false}>
+            <div className="card-header">
+              <span className="card-icon">📊</span>
+              <Title level={4} className="card-title">
+                Your Mood Journey Overview
+              </Title>
             </div>
+            <Row gutter={16}>
+              <Col span={8}>
+                <Statistic
+                  title="Total Entries"
+                  value={totalEntries}
+                  prefix={<CalendarOutlined />}
+                />
+              </Col>
+              <Col span={8}>
+                <Statistic
+                  title="Average Mood"
+                  value={averageMood}
+                  suffix="/ 10"
+                  prefix={<SmileOutlined />}
+                />
+              </Col>
+              <Col span={8}>
+                <Statistic
+                  title="Most Frequent"
+                  value={mostFrequentMood}
+                  prefix={<TrophyOutlined />}
+                />
+              </Col>
+            </Row>
+          </Card>
+        )}
+
+        {/* Journal Entry Input Card */}
+        <Card className="journal-entry-card" bordered={false}>
+          <div className="card-header">
+            <span className="card-icon">📝</span>
+            <Title level={4} className="card-title">
+              Add New Journal Entry
+            </Title>
           </div>
+          <Text type="secondary" className="card-subtitle">
+            Express your thoughts and feelings. AI insights will be generated automatically as you
+            write or use voice input.
+          </Text>
 
-          {/* AI Analysis */}
-          {(aiAnalysis || isAnalyzing) && (
-            <>
-              <Divider />
-              <div className="analysis-section">
-                <Title level={4} className="section-title">
-                  ✨ AI Insights
-                </Title>
+          <VoiceTextInput
+            value={journalText}
+            onChange={handleTextChange}
+            onRecordingStart={handleRecordingStart}
+            onAudioProcessed={handleAudioProcessed}
+            onMoodDetected={handleMoodDetected}
+            onInsightsGenerated={handleInsightsGenerated}
+            placeholder="Write about your thoughts, experiences, or feelings today..."
+            rows={6}
+            maxLength={2000}
+            showAnalyzeButton={true}
+            showInsights={true}
+            insightsType="journal"
+            analyzeButtonText="Analyze with AI"
+            className="journal-voice-input"
+            buttonAlignment="flex-start"
+          />
 
-                <Card className="ai-analysis-card" loading={isAnalyzing}>
-                  {aiAnalysis && (
-                    <div className="ai-analysis-content">
-                      <Text style={{ lineHeight: "1.6" }}>
-                        {aiAnalysis.split("\n").map((line, index) => (
-                          <div key={index} style={{ marginBottom: line.startsWith("•") ? 8 : 16 }}>
-                            {line}
-                          </div>
-                        ))}
-                      </Text>
-                    </div>
-                  )}
-                </Card>
-              </div>
-            </>
+          {/* Show detected mood if available */}
+          {detectedMood && (
+            <div style={{ marginTop: 12 }}>
+              <Space>
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  AI detected mood:
+                </Text>
+                <Tag
+                  color={detectedMood.value > 6 ? "green" : detectedMood.value < 4 ? "red" : "blue"}
+                  style={{ fontSize: 12 }}
+                >
+                  {detectedMood.icon} {detectedMood.label} ({detectedMood.value}/10)
+                </Tag>
+              </Space>
+            </div>
           )}
 
-          <Divider />
+          <Flex justify="flex-end" style={{ marginTop: 16 }}>
+            <Button
+              type="primary"
+              size="large"
+              icon={<SendOutlined />}
+              onClick={handleSaveJournal}
+              disabled={!journalText.trim()}
+              className="submit-button"
+            >
+              Save Journal Entry
+            </Button>
+          </Flex>
+        </Card>
 
-          {/* Mood Journal Component */}
+        {/* Journal History Card */}
+        <Card className="journal-history-card" bordered={false}>
+          <div className="card-header">
+            <span className="card-icon">📚</span>
+            <Title level={4} className="card-title">
+              Journal History
+            </Title>
+          </div>
           <MoodJournal entries={moodEntries.entries} />
-        </Space>
-      </Card>
+        </Card>
+      </Space>
     </div>
   );
 }

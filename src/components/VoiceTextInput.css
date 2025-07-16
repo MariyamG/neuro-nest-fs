@@ -62,6 +62,49 @@
   padding: 16px;
 }
 
+/* AI Insights Card Styles */
+.ai-insights-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.1);
+}
+
+.ai-insights-card .ant-card-body {
+  padding: 16px;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Insights Content */
+.ai-insights-card strong {
+  color: #1890ff;
+}
+
+.ai-insights-card ul {
+  margin: 8px 0;
+  padding-left: 16px;
+}
+
+.ai-insights-card li {
+  margin-bottom: 4px;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .voice-text-input .ant-btn {
@@ -77,6 +120,14 @@
   .voice-text-input .ant-flex .ant-btn {
     flex: 1;
     min-width: 120px;
+  }
+
+  .ai-insights-card {
+    margin-top: 12px;
+  }
+
+  .ai-insights-card .ant-card-body {
+    padding: 12px;
   }
 }
 
