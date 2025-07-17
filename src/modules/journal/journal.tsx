@@ -103,7 +103,7 @@ export default function Journal() {
     <div className="journal-container">
       <Space direction="vertical" size={24} style={{ width: "100%" }}>
         {/* Header Card */}
-        <Card className="header-card" bordered={false}>
+        <Card className="header-card" >
           <div className="header-content">
             <Avatar size={48} icon={<BookOutlined />} className="header-avatar" />
             <div>
@@ -119,7 +119,7 @@ export default function Journal() {
 
         {/* Statistics Card */}
         {totalEntries > 0 && (
-          <Card className="stats-card" bordered={false}>
+          <Card className="stats-card" >
             <div className="card-header">
               <span className="card-icon">📊</span>
               <Title level={4} className="card-title">
@@ -154,7 +154,7 @@ export default function Journal() {
         )}
 
         {/* Journal Entry Input Card */}
-        <Card className="journal-entry-card" bordered={false}>
+        <Card className="journal-entry-card" >
           <div className="card-header">
             <span className="card-icon">📝</span>
             <Title level={4} className="card-title">
@@ -216,7 +216,7 @@ export default function Journal() {
         </Card>
 
         {/* Journal History Card */}
-        <Card className="journal-history-card" bordered={false}>
+        <Card className="journal-history-card" >
           <div className="card-header">
             <span className="card-icon">📚</span>
             <Title level={4} className="card-title">

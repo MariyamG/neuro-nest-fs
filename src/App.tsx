@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { HeartOutlined, BookOutlined, SettingOutlined, SmileOutlined, MenuOutlined, CloseOutlined } from "@ant-design/icons";
+import { HeartOutlined, BookOutlined, SettingOutlined, SmileOutlined, MenuOutlined, CloseOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import { Typography } from "antd";
-import MoodCheckIn from "./modules/moodCheckIn";
-import Journal from "./modules/journal";
-import Calm from "./modules/calm";
+import MoodCheckIn from "./modules/moodCheckIn/moodcheckin";
+import Journal from "./modules/journal/journal";
+import Calm from "./modules/calm/calm";
+import Breathe from "./modules/breathe/breathe";
 import "./App.css";
 
 const { Text } = Typography;
@@ -30,7 +31,7 @@ const App: React.FC = () => {
       key: "mood",
       icon: <HeartOutlined />,
       label: "Home",
-      component: <MoodCheckIn />,
+      component: <MoodCheckIn onNavigateToTab={handleTabClick} />,
     },
     {
       key: "journal",
@@ -43,6 +44,12 @@ const App: React.FC = () => {
       icon: <SmileOutlined />,
       label: "Calm",
       component: <Calm onNavigateHome={navigateToHome} />,
+    },
+    {
+      key: "breathe",
+      icon: <ThunderboltOutlined />,
+      label: "Breathe",
+      component: <Breathe />,
     },
     {
       key: "settings",
