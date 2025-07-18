@@ -12,10 +12,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   min-height: 100vh;
+  scroll-behavior: auto;
 }
 
 #root {
   min-height: 100vh;
+}
+
+/* Reset scroll behavior for tab content */
+.app-content > * {
+  scroll-behavior: auto !important;
 }
 
 /* Ant Design Tab Customizations */

@@ -856,7 +856,6 @@ ${analysisResult.recommendations.map((rec) => `• ${rec}`).join("\n")}
         placeholder={placeholder}
         className="voice-text-textarea"
         maxLength={maxLength}
-        showCount
         disabled={disabled}
       />
 

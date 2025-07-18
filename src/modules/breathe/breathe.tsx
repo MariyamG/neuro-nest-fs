@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
-import { SoundOutlined, BellOutlined } from '@ant-design/icons';
-import { Switch } from 'antd';
-import GroundingPractices from './GroundingPractices';
-import './breathe.css';
+import React, { useState } from "react";
+import { SoundOutlined, BellOutlined } from "@ant-design/icons";
+import { Switch, Avatar, Typography, Card } from "antd";
+import GroundingPractices from "./GroundingPractices";
+import "./breathe.css";
+
+const { Text, Title } = Typography;
 
 interface BreatheProps {
   onNavigateHome?: () => void;
 }
 
-const Breathe: React.FC<BreatheProps> = ({ onNavigateHome }) => {
+const Breathe: React.FC<BreatheProps> = () => {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [blockNotifications, setBlockNotifications] = useState(false);
   const [isBreathingActive, setIsBreathingActive] = useState(false);
@@ -21,13 +23,11 @@ const Breathe: React.FC<BreatheProps> = ({ onNavigateHome }) => {
     setIsBreathingActive(!isBreathingActive);
   };
 
-
-
   // Load the Lottie web component script
   React.useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js';
-    script.type = 'module';
+    const script = document.createElement("script");
+    script.src = "https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js";
+    script.type = "module";
     document.head.appendChild(script);
 
     return () => {
@@ -38,37 +38,32 @@ const Breathe: React.FC<BreatheProps> = ({ onNavigateHome }) => {
   return (
     <div className="breathe-container">
       {/* Header Card */}
-      <div className="breathe-header">
+      <Card className="header-card">
         <div className="header-content">
           <div className="header-left">
+            <Avatar size={48} icon={<BellOutlined />} className="header-avatar" />
+            <div className="header-text">
+              <Title level={2} className="header-title">
+                Breathing & Grounding
+              </Title>
+              <Text type="secondary" className="header-subtitle">
+                Practice mindful breathing and grounding exercises
+              </Text>
+            </div>
           </div>
-          
-          <div className="header-center">
-            <BellOutlined className="breathe-icon" />
-            <h1 className="breathe-title">Breathing & Grounding</h1>
-          </div>
-          
-          <div className="header-right">
+          <div className="header-controls">
             <div className="control-item">
               <SoundOutlined className="control-icon" />
               <span className="control-label">Sound</span>
-              <Switch 
-                checked={soundEnabled} 
-                onChange={handleSoundToggle}
-                size="small"
-              />
+              <Switch checked={soundEnabled} onChange={handleSoundToggle} size="small" />
             </div>
             <div className="control-item">
               <span className="control-label">Block Notifications</span>
-              <Switch 
-                checked={blockNotifications} 
-                onChange={setBlockNotifications}
-                size="small"
-              />
+              <Switch checked={blockNotifications} onChange={setBlockNotifications} size="small" />
             </div>
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Main Breathing Exercise Card */}
       <div className="breathing-exercise-card">
@@ -80,7 +75,7 @@ const Breathe: React.FC<BreatheProps> = ({ onNavigateHome }) => {
         {/* Breathing Animation */}
         <div className="breathing-circle-container">
           <div className="lottie-container">
-            <div 
+            <div
               dangerouslySetInnerHTML={{
                 __html: `<dotlottie-wc 
                   src="https://lottie.host/52200fc6-73f8-4d43-9f7d-0a5babeaaaae/790CyKcMfS.lottie" 
@@ -88,7 +83,7 @@ const Breathe: React.FC<BreatheProps> = ({ onNavigateHome }) => {
                   speed="1" 
                   autoplay
                   loop>
-                </dotlottie-wc>`
+                </dotlottie-wc>`,
               }}
             />
           </div>
@@ -96,15 +91,15 @@ const Breathe: React.FC<BreatheProps> = ({ onNavigateHome }) => {
 
         {/* Breathing Controls */}
         <div className="breathing-controls">
-          <button 
-            className={`breathing-btn ${isBreathingActive ? 'btn-stop' : 'btn-start'}`}
+          <button
+            className={`breathing-btn ${isBreathingActive ? "btn-stop" : "btn-start"}`}
             onClick={toggleBreathing}
           >
-            {isBreathingActive ? 'Stop Breathing' : 'Start Breathing'}
+            {isBreathingActive ? "Stop Breathing" : "Start Breathing"}
           </button>
-          
+
           <div className="breathing-status">
-            Status: {isBreathingActive ? 'Active' : 'Inactive'}
+            Status: {isBreathingActive ? "Active" : "Inactive"}
           </div>
         </div>
 

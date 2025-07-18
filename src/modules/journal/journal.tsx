@@ -1,5 +1,17 @@
 import { useState } from "react";
-import { Card, Space, Typography, Avatar, Row, Col, Statistic, Button, message, Flex, Tag } from "antd";
+import {
+  Card,
+  Space,
+  Typography,
+  Avatar,
+  Row,
+  Col,
+  Statistic,
+  Button,
+  message,
+  Flex,
+  Tag,
+} from "antd";
 import {
   BookOutlined,
   SmileOutlined,
@@ -103,23 +115,25 @@ export default function Journal() {
     <div className="journal-container">
       <Space direction="vertical" size={24} style={{ width: "100%" }}>
         {/* Header Card */}
-        <Card className="header-card" >
+        <Card className="header-card">
           <div className="header-content">
-            <Avatar size={48} icon={<BookOutlined />} className="header-avatar" />
-            <div>
-              <Title level={2} className="header-title">
-                Mood Journal
-              </Title>
-              <Text type="secondary" className="header-subtitle">
-                Track your emotional journey and discover patterns over time
-              </Text>
+            <div className="header-left">
+              <Avatar size={48} icon={<BookOutlined />} className="header-avatar" />
+              <div className="header-text">
+                <Title level={2} className="header-title">
+                  Mood Journal
+                </Title>
+                <Text type="secondary" className="header-subtitle">
+                  Track your emotional journey and discover patterns over time
+                </Text>
+              </div>
             </div>
           </div>
         </Card>
 
         {/* Statistics Card */}
         {totalEntries > 0 && (
-          <Card className="stats-card" >
+          <Card className="stats-card">
             <div className="card-header">
               <span className="card-icon">📊</span>
               <Title level={4} className="card-title">
@@ -154,7 +168,7 @@ export default function Journal() {
         )}
 
         {/* Journal Entry Input Card */}
-        <Card className="journal-entry-card" >
+        <Card className="journal-entry-card">
           <div className="card-header">
             <span className="card-icon">📝</span>
             <Title level={4} className="card-title">
@@ -216,7 +230,7 @@ export default function Journal() {
         </Card>
 
         {/* Journal History Card */}
-        <Card className="journal-history-card" >
+        <Card className="journal-history-card">
           <div className="card-header">
             <span className="card-icon">📚</span>
             <Title level={4} className="card-title">

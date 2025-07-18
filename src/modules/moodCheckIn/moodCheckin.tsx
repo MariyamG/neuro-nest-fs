@@ -1,34 +1,14 @@
 import { useState } from "react";
-import {
-  Flex,
-  Typography,
-  Button,
-  Card,
-  Progress,
-  Space,
-  Tag,
-  Avatar,
-  message,
-} from "antd";
+import { Flex, Typography, Button, Card, Progress, Space, Tag, Avatar, message } from "antd";
 import "./moodCheckin.css";
-import {
-  SendOutlined,
-  HeartOutlined,
-  SmileOutlined,
-  ThunderboltOutlined,
-  BookOutlined,
-} from "@ant-design/icons";
+import { SendOutlined, HeartOutlined, SmileOutlined } from "@ant-design/icons";
 import { useMoodEntries, type MoodOption } from "../../hooks/useMoodEntries";
 import { MOOD_OPTIONS } from "../../utils/moodUtils";
 import { VoiceTextInput } from "../../components/VoiceTextInput";
 
 const { Text, Title } = Typography;
 
-interface MoodCheckInProps {
-  onNavigateToTab?: (tabKey: string) => void;
-}
-
-export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
+export default function MoodCheckIn() {
   const [selectedMood, setSelectedMood] = useState<MoodOption | null>(null);
   const [thoughts, setThoughts] = useState<string>("");
   const [aiAnalysis, setAiAnalysis] = useState<string>("");
@@ -56,9 +36,7 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
   const handleMoodSuggested = (moodOption: MoodOption) => {
     // Auto-select the suggested mood
     setSelectedMood(moodOption);
-    message.success(
-      `AI suggested mood: ${moodOption.label}. You can adjust this if needed.`
-    );
+    message.success(`AI suggested mood: ${moodOption.label}. You can adjust this if needed.`);
   };
 
   const handleSubmit = () => {
@@ -72,9 +50,7 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
     });
 
     console.log("Mood log submitted:", newEntry);
-    message.success(
-      `Mood entry saved! You're feeling ${selectedMood.label} today.`
-    );
+    message.success(`Mood entry saved! You're feeling ${selectedMood.label} today.`);
 
     // Reset form
     setSelectedMood(null);
@@ -88,18 +64,16 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
         {/* Header Card */}
         <Card className="header-card">
           <div className="header-content">
-            <Avatar
-              size={48}
-              icon={<HeartOutlined />}
-              className="header-avatar"
-            />
-            <div>
-              <Title level={2} className="header-title">
-                Daily Mood Check-In
-              </Title>
-              <Text type="secondary" className="header-subtitle">
-                Track your emotional well-being and get AI-powered insights
-              </Text>
+            <div className="header-left">
+              <Avatar size={48} icon={<HeartOutlined />} className="header-avatar" />
+              <div className="header-text">
+                <Title level={2} className="header-title">
+                  Mood Check-in
+                </Title>
+                <Text type="secondary" className="header-subtitle">
+                  How are you feeling today? Share your current mood with us
+                </Text>
+              </div>
             </div>
           </div>
         </Card>
@@ -118,13 +92,10 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
               <Card
                 key={index}
                 hoverable
-                className={`mood-card ${
-                  selectedMood?.label === mood.label ? "selected" : ""
-                }`}
+                className={`mood-card ${selectedMood?.label === mood.label ? "selected" : ""}`}
                 onClick={() => setSelectedMood(mood)}
                 style={{
-                  borderColor:
-                    selectedMood?.label === mood.label ? mood.color : undefined,
+                  borderColor: selectedMood?.label === mood.label ? mood.color : undefined,
                 }}
               >
                 <div className="mood-card-content">
@@ -170,8 +141,7 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
             </Title>
           </div>
           <Text type="secondary" className="card-subtitle">
-            Express what's on your mind and let AI help you process your
-            emotions
+            Express what's on your mind and let AI help you process your emotions
           </Text>
 
           <VoiceTextInput
@@ -192,134 +162,6 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
             buttonAlignment="flex-start"
           />
         </Card>
-        {/* Submit Card */}
-        <Card className="submit-card">
-          {(() => {
-            const todaysEntry = moodEntries.getTodaysEntry();
-
-            return (
-              <>
-                {todaysEntry && selectedMood && (
-                  <div className="warning-notice">
-                    <Text style={{ fontSize: "13px", color: "#ad6800" }}>
-                      ⚠️ You already have a mood entry for today (
-                      {todaysEntry.mood.label}). Submitting will replace your
-                      previous entry.
-                    </Text>
-                  </div>
-                )}
-
-                <Flex justify="flex-end">
-                  <Button
-                    type="primary"
-                    size="large"
-                    icon={<SendOutlined />}
-                    onClick={handleSubmit}
-                    disabled={!selectedMood}
-                    className="submit-button"
-                    style={{
-                      background: selectedMood ? undefined : "#f5f5f5",
-                      borderColor: selectedMood ? undefined : "#d9d9d9",
-                      color: selectedMood ? undefined : "#bfbfbf",
-                    }}
-                  >
-                    {selectedMood
-                      ? todaysEntry
-                        ? `Update Today's Mood to ${selectedMood.label}`
-                        : `Save ${selectedMood.label} Mood Entry`
-                      : "Select a Mood to Continue"}
-                  </Button>
-                </Flex>
-
-                {selectedMood && (
-                  <div className="submit-date-info">
-                    Your mood entry will be saved for{" "}
-                    {new Date().toLocaleDateString("en-US", {
-                      weekday: "long",
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </div>
-                )}
-              </>
-            );
-          })()}
-        </Card>
-
-        {/* Quick Access Tools */}
-        <Card className="quick-access-card">
-          <div className="quick-access-header">
-            <Title level={3} className="quick-access-title">
-              Quick Access Tools
-            </Title>
-            <Text type="secondary" className="quick-access-subtitle">
-              Access helpful tools and techniques when you need them most
-            </Text>
-          </div>
-
-          <div className="quick-access-grid">
-            <div
-              className="quick-access-item breathe-item"
-              onClick={() => onNavigateToTab?.("breathe")}
-            >
-              <div className="quick-access-icon breathe-icon">
-                <ThunderboltOutlined />
-              </div>
-              <div className="quick-access-content">
-                <Title level={4} className="quick-access-item-title">
-                  Breathe
-                </Title>
-                <Text
-                  type="secondary"
-                  className="quick-access-item-description"
-                >
-                  Guided breathing exercises to help you relax and focus
-                </Text>
-              </div>
-            </div>
-
-            <div
-              className="quick-access-item calm-item"
-              onClick={() => onNavigateToTab?.("calm")}
-            >
-              <div className="quick-access-icon calm-icon">
-                <SmileOutlined />
-              </div>
-              <div className="quick-access-content">
-                <Title level={4} className="quick-access-item-title">
-                  Calm
-                </Title>
-                <Text
-                  type="secondary"
-                  className="quick-access-item-description"
-                >
-                  Meditation and mindfulness practices for inner peace
-                </Text>
-              </div>
-            </div>
-
-            <div
-              className="quick-access-item journal-item"
-              onClick={() => onNavigateToTab?.("journal")}
-            >
-              <div className="quick-access-icon journal-icon">
-                <BookOutlined />
-              </div>
-              <div className="quick-access-content">
-                <Title level={4} className="quick-access-item-title">
-                  Journal
-                </Title>
-                <Text
-                  type="secondary"
-                  className="quick-access-item-description"
-                >
-                  Write down your thoughts and track your progress
-                </Text>
-              </div>
-            </div>
-          </div>
-        </Card>
 
         {/* Weekly Mood Overview Card */}
         <Card className="weekly-mood-card">
@@ -334,25 +176,14 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
             {/* Weekly mood bars */}
             <div className="weekly-mood-bars">
               {(() => {
-                const weekDays = [
-                  "Mon",
-                  "Tue",
-                  "Wed",
-                  "Thu",
-                  "Fri",
-                  "Sat",
-                  "Sun",
-                ];
+                const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
                 const currentDate = new Date();
 
                 return weekDays.map((day, index) => {
                   // Calculate the date for each day of the week
                   const dayDate = new Date(currentDate);
-                  const currentDayIndex =
-                    currentDate.getDay() === 0 ? 6 : currentDate.getDay() - 1; // Convert Sunday=0 to Monday=0
-                  dayDate.setDate(
-                    currentDate.getDate() - (currentDayIndex - index)
-                  );
+                  const currentDayIndex = currentDate.getDay() === 0 ? 6 : currentDate.getDay() - 1; // Convert Sunday=0 to Monday=0
+                  dayDate.setDate(currentDate.getDate() - (currentDayIndex - index));
 
                   // Get mood entry for this day
                   const dayEntry = moodEntries.entries.find((entry) => {
@@ -361,8 +192,7 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
                   });
 
                   const moodValue = dayEntry?.mood.value || 0;
-                  const isToday =
-                    dayDate.toDateString() === currentDate.toDateString();
+                  const isToday = dayDate.toDateString() === currentDate.toDateString();
                   const isFutureDay = dayDate > currentDate;
 
                   // Determine what to show for the emoji/icon
@@ -415,10 +245,7 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
                           }}
                         />
                       </div>
-                      <Text
-                        className="day-label"
-                        type={isToday ? undefined : "secondary"}
-                      >
+                      <Text className="day-label" type={isToday ? undefined : "secondary"}>
                         {day}
                       </Text>
                     </div>
@@ -440,10 +267,8 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
                 const avgMood =
                   weekEntries.length > 0
                     ? (
-                        weekEntries.reduce(
-                          (sum, entry) => sum + entry.mood.value,
-                          0
-                        ) / weekEntries.length
+                        weekEntries.reduce((sum, entry) => sum + entry.mood.value, 0) /
+                        weekEntries.length
                       ).toFixed(1)
                     : "0";
 
@@ -498,6 +323,60 @@ export default function MoodCheckIn({ onNavigateToTab }: MoodCheckInProps) {
               })()}
             </div>
           </div>
+        </Card>
+
+        {/* Submit Card */}
+        <Card className="submit-card">
+          {(() => {
+            const todaysEntry = moodEntries.getTodaysEntry();
+
+            return (
+              <>
+                {todaysEntry && selectedMood && (
+                  <div className="warning-notice">
+                    <Text style={{ fontSize: "13px", color: "#ad6800" }}>
+                      ⚠️ You already have a mood entry for today ({todaysEntry.mood.label}).
+                      Submitting will replace your previous entry.
+                    </Text>
+                  </div>
+                )}
+
+                <Flex justify="flex-end">
+                  <Button
+                    type="primary"
+                    size="large"
+                    icon={<SendOutlined />}
+                    onClick={handleSubmit}
+                    disabled={!selectedMood}
+                    className="submit-button"
+                    style={{
+                      background: selectedMood ? undefined : "#f5f5f5",
+                      borderColor: selectedMood ? undefined : "#d9d9d9",
+                      color: selectedMood ? undefined : "#bfbfbf",
+                    }}
+                  >
+                    {selectedMood
+                      ? todaysEntry
+                        ? `Update Today's Mood to ${selectedMood.label}`
+                        : `Save ${selectedMood.label} Mood Entry`
+                      : "Select a Mood to Continue"}
+                  </Button>
+                </Flex>
+
+                {selectedMood && (
+                  <div className="submit-date-info">
+                    Your mood entry will be saved for{" "}
+                    {new Date().toLocaleDateString("en-US", {
+                      weekday: "long",
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </Card>
       </Space>
     </div>

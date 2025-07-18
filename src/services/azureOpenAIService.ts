@@ -121,9 +121,12 @@ class AzureOpenAIService {
           detectedMood: null,
           confidence: 0.7,
           insights: aiResponse,
-          recommendations: ["Take time to reflect on your feelings", "Consider self-care activities"],
+          recommendations: [
+            "Take time to reflect on your feelings",
+            "Consider self-care activities",
+          ],
           emotionalKeywords: [],
-          sentiment: "neutral"
+          sentiment: "neutral",
         };
       }
 
@@ -175,6 +178,44 @@ Respond with this exact JSON format:
 }
 
 Be empathetic, supportive, and provide evidence-based insights. Focus on emotional support and practical self-care recommendations.`;
+  }
+
+  public async generateCompletion(prompt: string): Promise<string> {
+    if (!this.isConfigured()) {
+      throw new Error("Azure OpenAI is not configured. Please check your environment variables.");
+    }
+
+    try {
+      const response = await this.client!.chat.completions.create({
+        model: this.config!.deploymentName,
+        messages: [
+          {
+            role: "system",
+            content:
+              "You are an AI assistant that helps users analyze and break down tasks into manageable sub-tasks with realistic time estimates.",
+          },
+          {
+            role: "user",
+            content: prompt,
+          },
+        ],
+        max_completion_tokens: 2000,
+        stream: false,
+      });
+
+      const aiResponse = response.choices[0]?.message?.content;
+
+      if (!aiResponse) {
+        throw new Error("No response from Azure OpenAI");
+      }
+
+      return aiResponse;
+    } catch (error) {
+      console.error("Azure OpenAI completion error:", error);
+      throw new Error(
+        `Failed to generate completion: ${error instanceof Error ? error.message : "Unknown error"}`
+      );
+    }
   }
 }
 

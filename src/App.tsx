@@ -1,11 +1,21 @@
-import React, { useState } from "react";
-import { HeartOutlined, BookOutlined, SettingOutlined, SmileOutlined, MenuOutlined, CloseOutlined, ThunderboltOutlined } from "@ant-design/icons";
+import React, { useState, useEffect } from "react";
+import {
+  HeartOutlined,
+  BookOutlined,
+  SettingOutlined,
+  SmileOutlined,
+  MenuOutlined,
+  CloseOutlined,
+  ThunderboltOutlined,
+  CheckSquareOutlined,
+} from "@ant-design/icons";
 import { Typography } from "antd";
-import MoodCheckIn from "./modules/moodCheckIn/moodcheckin";
 import Journal from "./modules/journal/journal";
 import Calm from "./modules/calm/calm";
 import Breathe from "./modules/breathe/breathe";
+import Task from "./modules/task/task";
 import "./App.css";
+import MoodCheckIn from "./modules/moodCheckIn/moodCheckin";
 
 const { Text } = Typography;
 
@@ -13,17 +23,31 @@ const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState("mood");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Function to navigate to home
-  const navigateToHome = () => {
-    setActiveTab("mood");
-    setIsMobileMenuOpen(false); // Close mobile menu when navigating
+  // Function to reset scroll position to top
+  const resetScrollPosition = () => {
+    // Reset scroll for the main content container
+    const appContent = document.querySelector(".app-content");
+    if (appContent) {
+      appContent.scrollTop = 0;
+    }
+
+    // Reset scroll for the entire window/document
+    window.scrollTo({ top: 0, behavior: "auto" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   };
 
   // Function to handle tab click
   const handleTabClick = (tabKey: string) => {
     setActiveTab(tabKey);
     setIsMobileMenuOpen(false); // Close mobile menu when tab is clicked
+    setTimeout(resetScrollPosition, 0); // Reset scroll after state update
   };
+
+  // Reset scroll position whenever activeTab changes
+  useEffect(() => {
+    resetScrollPosition();
+  }, [activeTab]);
 
   // Create tabsConfig with navigation function
   const tabsConfig = [
@@ -31,7 +55,7 @@ const App: React.FC = () => {
       key: "mood",
       icon: <HeartOutlined />,
       label: "Home",
-      component: <MoodCheckIn onNavigateToTab={handleTabClick} />,
+      component: <MoodCheckIn />,
     },
     {
       key: "journal",
@@ -40,10 +64,16 @@ const App: React.FC = () => {
       component: <Journal />,
     },
     {
+      key: "task",
+      icon: <CheckSquareOutlined />,
+      label: "Task",
+      component: <Task />,
+    },
+    {
       key: "calm",
       icon: <SmileOutlined />,
       label: "Calm",
-      component: <Calm onNavigateHome={navigateToHome} />,
+      component: <Calm />,
     },
     {
       key: "breathe",
@@ -71,10 +101,10 @@ const App: React.FC = () => {
       {/* Header with Logo and Navigation */}
       <header className="app-header">
         <div className="logo-section">
-          <div 
-            className="logo" 
+          <div
+            className="logo"
             onClick={() => handleTabClick("mood")}
-            style={{ cursor: 'pointer' }}
+            style={{ cursor: "pointer" }}
           >
             <HeartOutlined className="logo-icon" />
             <span className="logo-text">NeuroNest</span>
@@ -96,7 +126,7 @@ const App: React.FC = () => {
         </nav>
 
         {/* Mobile Hamburger Button */}
-        <button 
+        <button
           className="mobile-menu-button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
@@ -124,7 +154,9 @@ const App: React.FC = () => {
       )}
 
       {/* Content */}
-      <main className="app-content">{activeComponent}</main>
+      <main key={activeTab} className="app-content">
+        {activeComponent}
+      </main>
     </div>
   );
 };

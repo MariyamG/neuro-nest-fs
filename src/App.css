@@ -179,6 +179,9 @@
 /* Content */
 .app-content {
   min-height: calc(100vh - 80px);
+  overflow-y: auto;
+  scroll-behavior: auto;
+  position: relative;
 }
 
 /* Responsive Design */

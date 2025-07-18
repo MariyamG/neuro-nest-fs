@@ -21,70 +21,62 @@
 }
 
 /* Header Section */
-.breathe-header {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+.header-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.5);
-  animation: cardFadeIn 0.6s ease-out;
-  padding: 20px 24px;
   margin-bottom: 24px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
 }
 
 .header-content {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content:center;
+  width: 100%;
 }
 
 .header-left {
-  flex: 1;
-}
-
-.exit-button {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: all 0.2s ease;
-}
-
-.exit-button:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.header-center {
-  flex: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-.breathe-icon {
-  font-size: 1.5rem;
+.header-text {
+  display: flex;
+  flex-direction: column;
 }
 
-.breathe-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0;
-  color: white;
+.header-avatar {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
 }
 
-.header-right {
+.header-text {
   flex: 1;
+}
+
+.header-title {
+  margin: 0 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.header-subtitle {
+  color: rgba(255, 255, 255, 0.8) !important;
+  margin: 0;
+  font-size: 14px;
+}
+
+.header-controls {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .control-item {
@@ -92,14 +84,17 @@
   align-items: center;
   gap: 8px;
   font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .control-icon {
   font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .control-label {
   color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -110,7 +105,6 @@
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.5);
-  animation: cardFadeIn 0.6s ease-out 0.2s both;
   padding: 48px 24px;
   text-align: center;
 }
@@ -172,7 +166,8 @@
 }
 
 @keyframes breatheAnimation {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
   }
@@ -379,8 +374,20 @@
 }
 
 @media (max-width: 480px) {
-  .breathe-title {
-    font-size: 1.25rem;
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-controls {
+    align-self: stretch;
+    align-items: stretch;
+  }
+
+  .control-item {
+    font-size: 0.8rem;
+    justify-content: space-between;
   }
 
   .breathing-circle {
@@ -394,9 +401,5 @@
 
   .countdown {
     font-size: 1.5rem;
-  }
-
-  .control-item {
-    font-size: 0.8rem;
   }
 }
