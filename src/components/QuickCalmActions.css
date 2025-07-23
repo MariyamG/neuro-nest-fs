@@ -1,0 +1,40 @@
+.quick-calm-actions {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin: 32px 0 36px 0;
+}
+
+.calm-action-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+  padding: 28px 24px 22px 24px;
+  min-width: 180px;
+  max-width: 220px;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow 0.18s, transform 0.18s, border 0.18s;
+  border: 3px solid transparent;
+  outline: none;
+  user-select: none;
+}
+.calm-action-card:hover, .calm-action-card:focus {
+  box-shadow: 0 8px 28px rgba(102,126,234,0.13);
+  transform: translateY(-4px) scale(1.03);
+  border: 3px solid #e0e7ff;
+}
+.calm-action-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+.calm-action-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #222;
+}
+.calm-action-subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+} 

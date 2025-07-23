@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { PlayCircleOutlined, PauseCircleOutlined } from "@ant-design/icons";
 import { Card, Typography, Space, Avatar } from "antd";
 import "./calm.css";
+import GentleAnimalsSection from "../../components/GentleAnimalsSection";
 
 interface SoundOption {
   id: string;
@@ -258,6 +259,8 @@ const Calm: React.FC<CalmProps> = () => {
             ))}
           </div>
         </div>
+        {/* Gentle Animals Section */}
+        <GentleAnimalsSection />
       </Space>
     </div>
   );

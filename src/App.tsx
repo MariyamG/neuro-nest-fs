@@ -16,6 +16,9 @@ import Breathe from "./modules/breathe/breathe";
 import Task from "./modules/task/task";
 import "./App.css";
 import MoodCheckIn from "./modules/moodCheckIn/moodCheckin";
+import EmergencyButton from "./components/EmergencyButton";
+import EmergencySupportPage from "./components/EmergencySupportPage";
+import ChatBotButton from "./components/ChatBotButton";
 
 const { Text } = Typography;
 
@@ -58,6 +61,12 @@ const App: React.FC = () => {
       component: <MoodCheckIn />,
     },
     {
+      key: "emergency",
+      icon: <ThunderboltOutlined style={{ color: '#ef4444' }} />,
+      label: "Emergency",
+      component: <EmergencySupportPage onBreathe={() => setActiveTab("breathe")} onSounds={() => setActiveTab("calm")} />,
+    },
+    {
       key: "journal",
       icon: <BookOutlined />,
       label: "Journal",
@@ -98,6 +107,8 @@ const App: React.FC = () => {
 
   return (
     <div className="app-container">
+      {/* Emergency Button - always visible */}
+      <EmergencyButton setActiveTab={setActiveTab} />
       {/* Header with Logo and Navigation */}
       <header className="app-header">
         <div className="logo-section">
@@ -113,7 +124,7 @@ const App: React.FC = () => {
 
         {/* Desktop Navigation */}
         <nav className="nav-section desktop-nav">
-          {tabsConfig.map((tab) => (
+          {tabsConfig.filter(tab => tab.key !== "emergency").map((tab) => (
             <button
               key={tab.key}
               className={`nav-tab ${activeTab === tab.key ? "active" : ""}`}
@@ -139,7 +150,7 @@ const App: React.FC = () => {
       {isMobileMenuOpen && (
         <div className="mobile-nav-overlay">
           <nav className="mobile-nav">
-            {tabsConfig.map((tab) => (
+            {tabsConfig.filter(tab => tab.key !== "emergency").map((tab) => (
               <button
                 key={tab.key}
                 className={`mobile-nav-tab ${activeTab === tab.key ? "active" : ""}`}
@@ -157,6 +168,7 @@ const App: React.FC = () => {
       <main key={activeTab} className="app-content">
         {activeComponent}
       </main>
+      <ChatBotButton />
     </div>
   );
 };

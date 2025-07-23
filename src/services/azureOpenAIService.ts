@@ -217,6 +217,29 @@ Be empathetic, supportive, and provide evidence-based insights. Focus on emotion
       );
     }
   }
+
+  public async createImage(prompt: string): Promise<string> {
+    if (!this.isConfigured()) {
+      throw new Error("Azure OpenAI is not configured. Please check your environment variables.");
+    }
+    try {
+      // Use OpenAI's images.generate endpoint (DALL-E)
+      const response = await this.client!.images.generate({
+        prompt,
+        n: 1,
+        size: "512x512",
+        response_format: "url",
+      });
+      const url = response.data[0]?.url;
+      if (!url) throw new Error("No image URL returned from OpenAI");
+      return url;
+    } catch (error) {
+      console.error("Azure OpenAI DALL-E image generation error:", error);
+      throw new Error(
+        `Failed to generate image: ${error instanceof Error ? error.message : "Unknown error"}`
+      );
+    }
+  }
 }
 
 // Export a singleton instance

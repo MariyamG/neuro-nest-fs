@@ -1,0 +1,68 @@
+.emergency-btn {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  z-index: 1000;
+  transition: box-shadow 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.emergency-btn:hover {
+  background: #dc2626;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+}
+
+.emergency-btn-container {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emergency-tooltip {
+  position: absolute;
+  bottom: 90px;
+  left: 0;
+  margin: 0 auto;
+  transform: none;
+  background: #fff;
+  color: #2563eb;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  min-width: 120px;
+  max-width: 220px;
+  white-space: normal;
+  word-break: break-word;
+  animation: chatbot-tooltip-fadein 0.01s;
+  z-index: 1100;
+}
+.emergency-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 20%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+}
+
+@keyframes chatbot-tooltip-fadein {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+} 

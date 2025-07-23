@@ -1,0 +1,62 @@
+.gentle-animals-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 24px;
+  margin-bottom: 24px;
+  text-align: center;
+  width: 100%;
+}
+.gentle-animals-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4f8cff;
+  margin-bottom: 8px;
+}
+.gentle-animals-subtitle {
+  color: #64748b;
+  font-size: 1.08rem;
+  margin-bottom: 18px;
+}
+.gentle-animals-image-area {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.gentle-animals-image {
+  max-width: 320px;
+  max-height: 220px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(102,126,234,0.10);
+  object-fit: cover;
+  background: #f3f4f6;
+}
+.gentle-animals-loading,
+.gentle-animals-error {
+  color: #888;
+  font-size: 1.1rem;
+  padding: 24px 0;
+}
+.gentle-animals-btn {
+  background: #4f8cff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+  margin-top: 8px;
+}
+.gentle-animals-btn:disabled {
+  background: #bcd6fa;
+  color: #fff;
+  cursor: not-allowed;
+}
+.gentle-animals-btn:not(:disabled):hover {
+  background: #2563eb;
+} 

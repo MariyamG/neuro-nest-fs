@@ -1,0 +1,72 @@
+.emergency-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.emergency-modal {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 36px 32px 28px 32px;
+  min-width: 340px;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.emergency-modal-title {
+  color: #ef4444;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.emergency-modal-message {
+  color: #222;
+  font-size: 1.15rem;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.emergency-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.emergency-modal-cancel {
+  background: #f3f4f6;
+  color: #222;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.emergency-modal-cancel:hover {
+  background: #e5e7eb;
+}
+
+.emergency-modal-continue {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.emergency-modal-continue:hover {
+  background: #dc2626;
+} 
