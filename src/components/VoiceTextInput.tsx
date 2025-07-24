@@ -29,6 +29,8 @@ interface VoiceTextInputProps {
   onMoodSuggested?: (moodOption: MoodOption) => void; // For mood check-in auto-selection
   onMoodDetected?: (moodOption: MoodOption) => void; // For journal mood detection
   onInsightsGenerated?: (insights: string) => void; // For passing AI insights to parent
+  onThinkCommunicateAI?: () => void; // New prop for Think & Communicate With AI
+  showThinkCommunicateAIButton?: boolean; // Only show this button if true
   placeholder?: string;
   rows?: number;
   maxLength?: number;
@@ -57,6 +59,8 @@ export const VoiceTextInput: React.FC<VoiceTextInputProps> = ({
   onMoodSuggested,
   onMoodDetected,
   onInsightsGenerated,
+  onThinkCommunicateAI,
+  showThinkCommunicateAIButton = false,
   placeholder = "Write your thoughts or use voice input...",
   rows = 6,
   maxLength = 1000,
@@ -1048,24 +1052,39 @@ ${analysisResult.recommendations.map((rec) => `• ${rec}`).join("\n")}
         </Button>
 
         {showAnalyzeButton && (
-          <Button
-            type="primary"
-            icon={<RobotOutlined />}
-            onClick={() => {
-              // Call the external onAnalyze if provided
-              if (onAnalyze) {
-                onAnalyze();
-              }
-              // Always generate AI insights when analyze button is clicked
-              if (value.trim()) {
-                generateAIInsights(value);
-              }
-            }}
-            loading={isAnalyzing || isGeneratingInsights}
-            disabled={!value.trim() || disabled}
-          >
-            {isAnalyzing || isGeneratingInsights ? "Analyzing..." : analyzeButtonText}
-          </Button>
+          <>
+            <Button
+              type="primary"
+              icon={<RobotOutlined />}
+              onClick={() => {
+                // Call the external onAnalyze if provided
+                if (onAnalyze) {
+                  onAnalyze();
+                }
+                // Always generate AI insights when analyze button is clicked
+                if (value.trim()) {
+                  generateAIInsights(value);
+                }
+              }}
+              loading={isAnalyzing || isGeneratingInsights}
+              disabled={!value.trim() || disabled}
+            >
+              {isAnalyzing || isGeneratingInsights ? "Analyzing..." : analyzeButtonText}
+            </Button>
+            {showThinkCommunicateAIButton && (
+              <Button
+                type="primary"
+                icon={<BulbOutlined />}
+                onClick={() => {
+                  if (onThinkCommunicateAI) {
+                    onThinkCommunicateAI();
+                  }
+                }}
+              >
+                Think & Communicate With AI
+              </Button>
+            )}
+          </>
         )}
 
         {showInsights && !showAnalyzeButton && (

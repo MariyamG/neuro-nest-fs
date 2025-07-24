@@ -8,7 +8,11 @@ import { VoiceTextInput } from "../../components/VoiceTextInput";
 
 const { Text, Title } = Typography;
 
-export default function MoodCheckIn() {
+interface MoodCheckInProps {
+  onThinkCommunicateAI?: () => void;
+}
+
+export default function MoodCheckIn({ onThinkCommunicateAI }: MoodCheckInProps) {
   const [selectedMood, setSelectedMood] = useState<MoodOption | null>(null);
   const [thoughts, setThoughts] = useState<string>("");
   const [aiAnalysis, setAiAnalysis] = useState<string>("");
@@ -57,6 +61,8 @@ export default function MoodCheckIn() {
     setThoughts("");
     setAiAnalysis("");
   };
+
+  // Remove the local handleThinkCommunicateAI and instead accept it as a prop
 
   return (
     <div className="mood-checkin-container">
@@ -160,6 +166,8 @@ export default function MoodCheckIn() {
             analyzeButtonText="Analyze with AI"
             className="mood-voice-input"
             buttonAlignment="flex-start"
+            onThinkCommunicateAI={onThinkCommunicateAI}
+            showThinkCommunicateAIButton={true}
           />
         </Card>
 

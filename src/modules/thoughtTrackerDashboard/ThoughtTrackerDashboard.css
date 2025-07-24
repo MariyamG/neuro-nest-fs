@@ -1,0 +1,231 @@
+@import '../thinkingAssistant/thinkingAssistant.css';
+
+.thought-tracker-dashboard-bg {
+  min-height: 100vh;
+  padding: 32px 0 64px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thought-tracker-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.thought-tracker-header-icon {
+  background: linear-gradient(135deg, #a78bfa 0%, #fbbf24 100%);
+  border-radius: 16px;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(167, 139, 250, 0.12);
+}
+
+.thought-tracker-title-gradient {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #a78bfa 30%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  margin: 0 0 10px 0;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.thought-tracker-subtitle {
+  color: #7c3aed;
+  font-size: 1.1rem;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.thought-tracker-section-card {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 24px auto;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(103, 126, 234, 0.10);
+  background: #fff;
+  padding: 18px 24px 24px 24px;
+  border: none;
+}
+
+.thought-tracker-trends-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.thought-trend-card {
+  background: #f8fafc;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(167, 139, 250, 0.06);
+  border: none;
+  padding: 18px 20px 12px 20px;
+  margin-bottom: 0;
+}
+
+.trend-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.trend-text {
+  font-style: italic;
+  color: #374151;
+}
+
+.trend-count {
+  color: #6b7280;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.trigger-identification-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.trigger-flag-icon {
+  font-size: 2rem;
+  margin-right: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.trigger-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.trigger-card {
+  background: #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(167, 139, 250, 0.06);
+  border: none;
+  padding: 18px 20px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.trigger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.trigger-label {
+  color: #1e293b;
+}
+
+.trigger-percent {
+  color: #6b7280;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.intervention-success-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.intervention-lightbulb-icon {
+  font-size: 2rem;
+  margin-right: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.intervention-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.intervention-card {
+  background: #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(167, 139, 250, 0.06);
+  border: none;
+  padding: 18px 20px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.intervention-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.intervention-label {
+  color: #1e293b;
+}
+
+.intervention-percent {
+  color: #6b7280;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.intervention-badge {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 700px) {
+  .thought-tracker-section-card {
+    max-width: 98vw;
+    padding: 8px 6vw 18px 6vw;
+  }
+  .thought-tracker-header-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .thought-tracker-title-gradient {
+    font-size: 1.3rem;
+  }
+  .trigger-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .trigger-card {
+    padding: 14px 10px 10px 10px;
+  }
+  .intervention-card {
+    padding: 14px 10px 10px 10px;
+  }
+  .intervention-list {
+    gap: 12px;
+  }
+} 

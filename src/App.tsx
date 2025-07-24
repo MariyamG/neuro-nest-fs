@@ -19,6 +19,8 @@ import MoodCheckIn from "./modules/moodCheckIn/moodCheckin";
 import EmergencyButton from "./components/EmergencyButton";
 import EmergencySupportPage from "./components/EmergencySupportPage";
 import ChatBotButton from "./components/ChatBotButton";
+import ThinkingAssistant from "./modules/thinkingAssistant/thinkingAssistant";
+import ThoughtTrackerDashboard from "./modules/thoughtTrackerDashboard/ThoughtTrackerDashboard";
 
 const { Text } = Typography;
 
@@ -52,13 +54,17 @@ const App: React.FC = () => {
     resetScrollPosition();
   }, [activeTab]);
 
+  const handleThinkCommunicateAI = () => {
+    setActiveTab("thinking");
+  };
+
   // Create tabsConfig with navigation function
   const tabsConfig = [
     {
       key: "mood",
       icon: <HeartOutlined />,
       label: "Home",
-      component: <MoodCheckIn />,
+      component: <MoodCheckIn onThinkCommunicateAI={handleThinkCommunicateAI} />,
     },
     {
       key: "emergency",
@@ -75,7 +81,7 @@ const App: React.FC = () => {
     {
       key: "task",
       icon: <CheckSquareOutlined />,
-      label: "Task",
+      label: "Task & Focus",
       component: <Task />,
     },
     {
@@ -89,6 +95,18 @@ const App: React.FC = () => {
       icon: <ThunderboltOutlined />,
       label: "Breathe",
       component: <Breathe />,
+    },
+    {
+      key: "thinking",
+      icon: <BookOutlined style={{ color: '#a78bfa' }} />, // purple accent
+      label: "Thinking Assistant",
+      component: <ThinkingAssistant setActiveTab={setActiveTab} />,
+    },
+    {
+      key: "thought-tracker",
+      icon: <BookOutlined style={{ color: '#a78bfa' }} />,
+      label: "Thought Tracker",
+      component: <ThoughtTrackerDashboard />,
     },
     {
       key: "settings",
@@ -124,7 +142,7 @@ const App: React.FC = () => {
 
         {/* Desktop Navigation */}
         <nav className="nav-section desktop-nav">
-          {tabsConfig.filter(tab => tab.key !== "emergency").map((tab) => (
+          {tabsConfig.filter(tab => tab.key !== "emergency" && tab.key !== "thought-tracker").map((tab) => (
             <button
               key={tab.key}
               className={`nav-tab ${activeTab === tab.key ? "active" : ""}`}
