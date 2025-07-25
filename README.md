@@ -7,7 +7,7 @@ The PPT Link:
 https://avanade-my.sharepoint.com/:p:/r/personal/shijing_liu_avanade_com/Documents/Microsoft%20Teams%20Chat%20Files/AI%202025-1.pptx?d=wcb8a345023084ccbaeb8292e5356e86e&csf=1&web=1&e=iTbbVD
 
 here is the recording link:
-https://avanade-my.sharepoint.com/:v:/r/personal/shijing_liu_avanade_com/Documents/AI%20Brenda%20Team%20Hackathon.mp4?csf=1&web=1&e=JbppgR
+https://avanade-my.sharepoint.com/:v:/r/personal/shijing_liu_avanade_com/Documents/AI%20Brenda%20Team%20Hackathon.mp4?csf=1&web=1&e=67Pck4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 
 
