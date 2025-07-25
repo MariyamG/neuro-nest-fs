@@ -2,6 +2,14 @@
 
 A React-based mood tracking application with voice recording and AI-powered insights, featuring Azure Speech-to-Text integration.
 
+The PPT Link: 
+
+https://avanade-my.sharepoint.com/:p:/r/personal/shijing_liu_avanade_com/Documents/Microsoft%20Teams%20Chat%20Files/AI%202025-1.pptx?d=wcb8a345023084ccbaeb8292e5356e86e&csf=1&web=1&e=iTbbVD
+
+here is the recording link:
+
+https://microsoft-my.sharepoint.com/:f:/p/v-liushijing/Ep3hgLtjA5VEnlCqxQYicc0BGcTdlPECf35VCCNkqXw9Xw?tdid=62f6c321-08a5-4164-917d-a8720b6c2624
+
 ## Features
 
 - **Daily Mood Check-in**: Select from 9 different mood options with visual feedback
